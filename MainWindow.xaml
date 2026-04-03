@@ -1,0 +1,123 @@
+<Window x:Class="MarkdownReader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Markdown Reader" 
+        Height="800" 
+        Width="1200"
+        Background="#1e1e1e"
+        WindowStartupLocation="CenterScreen"
+        Icon="Assets/app-icon.png"
+        KeyDown="Window_KeyDown"
+        Focusable="True"
+        AllowDrop="True"
+        DragOver="MainScroll_DragOver"
+        Drop="MainScroll_Drop">
+    
+    <Grid>
+        <!-- 右键菜单 -->
+        <Grid.ContextMenu>
+            <ContextMenu>
+                <MenuItem x:Name="MenuOpen" Header="打开文件 (_O)" Click="MenuOpen_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="📂" FontSize="16"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem x:Name="MenuZoomIn" Header="放大字号 (+)" Click="MenuZoomIn_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🔍+" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="MenuZoomOut" Header="缩小字号 (-)" Click="MenuZoomOut_Click">
+                    <MenuItem.Icon>
+                        <TextBlock Text="🔍-" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </ContextMenu>
+        </Grid.ContextMenu>
+        
+        <!-- 标题栏 -->
+        <DockPanel LastChildFill="True">
+            <!-- 顶部工具栏 -->
+            <Border DockPanel.Dock="Top" 
+                    Background="#2d2d2d" 
+                    Height="40"
+                    BorderBrush="#3d3d3d"
+                    BorderThickness="0,0,0,1">
+                <Grid Margin="10,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- 文件名显示 -->
+                    <TextBlock x:Name="FileNameText" 
+                               Grid.Column="0"
+                               Text="Markdown Reader" 
+                               Foreground="#cccccc"
+                               FontSize="14"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                    
+                    <!-- 字号显示 -->
+                    <StackPanel Grid.Column="1" 
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right">
+                        <TextBlock x:Name="FontSizeText" 
+                                   Text="16px" 
+                                   Foreground="#888888"
+                                   FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            
+            <!-- 主内容区 - FlowDocumentScrollViewer（自带滚动条） -->
+            <FlowDocumentScrollViewer x:Name="DocumentViewer"
+                                      Background="#1e1e1e"
+                                      BorderThickness="0"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Top"
+                                      IsToolBarVisible="False"
+                                      AllowDrop="True"
+                                      DragOver="MainScroll_DragOver"
+                                      Drop="MainScroll_Drop"
+                                      Focusable="True"
+                                      MouseWheel="MainScroll_MouseWheel"
+                                      MouseLeftButtonDown="MainScroll_MouseLeftButtonDown"
+                                      MouseDown="MainScroll_MouseDown"
+                                      MouseMove="MainScroll_MouseMove"
+                                      MouseLeave="MainScroll_MouseLeave"
+                                      HorizontalScrollBarVisibility="Disabled"/>
+        </DockPanel>
+        
+        <!-- 底部状态栏 -->
+        <Border DockPanel.Dock="Bottom"
+                Background="#2d2d2d"
+                Height="25"
+                BorderBrush="#3d3d3d"
+                BorderThickness="0,1,0,0"
+                VerticalAlignment="Bottom">
+            <Grid Margin="10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock x:Name="StatusText"
+                           Grid.Column="0"
+                           Text="就绪"
+                           Foreground="#666666"
+                           FontSize="11"
+                           VerticalAlignment="Center"/>
+                
+                <TextBlock Grid.Column="1"
+                           Text="+ 放大  |  - 缩小  |  Esc 退出"
+                           Foreground="#444444"
+                           FontSize="10"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
